@@ -7,6 +7,13 @@ Host vps
   HostName YOUR_VPS_IP
   User YOUR_USERNAME
   IdentityFile ~/.ssh/id_ed25519
+  # Logging in takes about 4 s. Later commands reuse one open login, kept for 10 minutes.
+  ControlMaster auto
+  ControlPersist 10m
+  ControlPath ~/.ssh/cm-%C
+  # Notice a dead connection (sleep, new network) in 15 to 20 s, then log in again.
+  ServerAliveInterval 5
+  ServerAliveCountMax 3
 
 Host instahyre.com *.instahyre.com
   User hg
